@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niramayah Vriddhah · Care beyond distance</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --surface: #fffdf9;
+      --surface-alt: #efeae0;
+      --ink: #1b2620;
+      --muted: #4f5d55;
+      --border: #d8d0c0;
+      --accent: #1f5c3d;
+      --accent-hover: #17472f;
+      --accent-soft: #e4efe8;
+      --warm: #8a4207;
+      --warm-soft: #fef0d8;
+      --warm-border: #e0a21b;
+      --danger: #991b1b;
+      --danger-hover: #7f1d1d;
+      --danger-soft: #fee2e2;
+      --danger-border: #f87171;
+      --ok: #166534;
+      --ok-soft: #dcfce7;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(27, 38, 32, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .small {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .emergency-banner {
+      background: var(--danger);
+      color: #fff;
+      padding: 10px 18px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1.5px solid #b7d4c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover,
+    .btn-link:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #b7d4c4;
+      color: var(--accent);
+    }
+
+    .btn-soft:hover {
+      background: #d3e6db;
+    }
+
+    .btn-warm {
+      background: var(--warm-soft);
+      border-color: var(--warm-border);
+      color: var(--warm);
+    }
+
+    .btn-warm:hover {
+      background: #fde6b8;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-big {
+      min-height: 56px;
+      font-size: 19px;
+      padding: 12px 22px;
+    }
+
+    .is-selected,
+    .is-selected:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 18px 90px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-main {
+      flex: 1 1 380px;
+    }
+
+    .hero-visual {
+      flex: 0 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .family-scene {
+      background: linear-gradient(180deg, #eef6f1 0%, #f9f1e2 100%);
+      border: 1.5px solid #c7d9ce;
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+      text-align: center;
+    }
+
+    .family-scene svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .scene-caption {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 4px 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 4px 0 6px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .net-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .net-on {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .net-off {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .status-line {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .tile {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .glance {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .contact-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1.5px solid #b7d4c4;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reminder-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .reminder-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .reminder-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reminder-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .task-art {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .time-badge {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .pill {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .pill-done {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .notice-warm,
+    .notice-danger {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .notice-warm {
+      background: var(--warm-soft);
+      border: 1.5px solid var(--warm-border);
+      color: var(--warm);
+    }
+
+    .notice-danger {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      max-width: min(92vw, 640px);
+      z-index: 50;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast:empty {
+      display: none;
+    }
+
+    label.field {
+      display: block;
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    textarea,
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #b8b09f;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chk input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+    }
+
+    .tracker {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .preview {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 1.55;
+      background: #fff;
+      border: 1.5px dashed #b8b09f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .honest-sim {
+      border-color: var(--warm-border);
+      background: var(--warm-soft);
+    }
+
+    .honest-real {
+      border-color: #b7d4c4;
+      background: var(--accent-soft);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      padding: 8px 18px 90px;
+    }
+
+    footer button {
+      min-height: 44px;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 18px; }
+      h2 { font-size: 24px; }
+      .card { padding: 18px; }
+      .hero-visual { flex: 1 1 100%; }
+    }
+
+    /* ===== Upgrade layer ===== */
+    :root{--terra:#b5532c;--terra-soft:#fbe9df;--lift:0 1px 2px rgba(27,38,32,.06),0 10px 26px -14px rgba(27,38,32,.28)}
+    .card{box-shadow:var(--lift)}
+    .hero{background:linear-gradient(135deg,#fffdf9 0%,#fbf1e1 100%)}
+    section.card{scroll-margin-top:110px}
+    html.size-lg body{font-size:22px}
+    html.size-lg button,html.size-lg .btn-link{font-size:20px;min-height:54px}
+    html.size-lg .small{font-size:17px}
+    html.size-lg .lead{font-size:20px}
+    html.size-lg .preview,html.size-lg .notice-warm,html.size-lg .notice-danger{font-size:20px}
+    html.size-lg h2{font-size:32px}
+    html.size-lg h3{font-size:27px}
+    .demo-bar{background:#2b2f2a;color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+    .demo-bar strong{font-size:15px;letter-spacing:.02em}
+    .demo-bar button{min-height:42px;font-size:15px;padding:6px 14px}
+    .demo-bar .file-note{flex-basis:100%;text-align:center;font-size:14px;color:#f5d9a0}
+    .icon-svg{width:22px;height:22px}
+    .bar{height:12px;border-radius:99px;background:#e5dfd3;overflow:hidden;margin-top:8px}
+    .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#4a9a6c);border-radius:99px;transition:width .4s ease}
+    .progress-wrap{margin:4px 0 16px}
+    .btn-primary.is-checked{background:var(--ok);border-color:var(--ok)}
+    .jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+    .jump-card{flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:16px;min-height:84px;border-radius:var(--radius);box-shadow:var(--lift);font-weight:400}
+    .jump-card .jicon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--terra-soft);color:var(--terra);flex-shrink:0}
+    .jump-card strong{display:block;font-size:19px}
+    .jump-card .small{display:block}
+    .reminder-card.is-done{border-color:#9cc7ad;background:#f1f8f3}
+    .confirm{margin-top:14px;padding:16px;border-radius:14px;border:2px solid var(--accent);background:var(--accent-soft)}
+    .confirm .preview{margin:10px 0}
+    .roadmap{margin:0 0 14px;padding:10px 14px;border:1.5px dashed var(--terra);border-radius:12px;background:var(--terra-soft);color:#6e2f14;font-size:16px}
+    .step,.step.step-current{display:inline-flex;align-items:center;gap:8px;padding:4px 0;background:none;color:var(--muted);font-size:16px}
+    .step.step-current{color:var(--ink);font-weight:800}
+    .step:not(:last-child)::after{content:"";width:24px;height:3px;border-radius:2px;background:var(--border);margin:0 6px}
+    .step.step-done:not(:last-child)::after{background:var(--accent)}
+    .step-n{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+    .step-done .step-n{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+    .step-current .step-n{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+    .history li{margin-bottom:4px}
+    @media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+
+    /* ===== Round 2 ===== */
+    details.notes-card{padding:12px 20px;margin-bottom:20px;background:var(--surface-alt);box-shadow:none}
+    details.notes-card summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--muted);min-height:36px;display:flex;align-items:center}
+    details.notes-card[open] summary{color:var(--accent);margin-bottom:4px}
+    .rem-btn.is-selected{background:var(--ink);border-color:var(--ink);color:#fff}
+    .rem-btn.is-selected::before{content:"✓";font-weight:800}
+    .is-listening,.is-listening:hover{background:var(--danger);border-color:var(--danger);color:#fff;animation:pulse 1.4s ease-in-out infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(153,27,27,.45)}50%{box-shadow:0 0 0 9px rgba(153,27,27,0)}}
+    .honest-sim{border-left:6px solid var(--warm-border)}
+    .honest-real{border-left:6px solid var(--accent)}
+    .preview{overflow-wrap:anywhere}
+    html.size-lg .grid-2,html.size-lg .glance{grid-template-columns:1fr}
+    html.size-lg .step{font-size:18px}
+    html.size-lg .step-n{width:38px;height:38px}
+    @media (prefers-reduced-motion:reduce){.is-listening{animation:none}}
+
+    /* ===== Final polish ===== */
+    .topbar{padding:8px 16px;gap:8px}
+    .topbar button{min-height:40px;font-size:15px;padding:6px 12px}
+    .brand-emblem{width:38px;height:38px}
+    .brand-title{font-size:21px}
+    .brand-subtitle{font-size:13px;margin:0}
+    .demo-bar{padding:6px 14px;gap:8px}
+    .demo-bar button{min-height:36px;font-size:14px;padding:4px 12px}
+    .demo-bar strong{font-size:14px}
+    .emergency-banner{padding:8px 16px;font-size:15px}
+    html.size-lg .topbar button{min-height:44px;font-size:17px}
+    html.size-lg .demo-bar button{min-height:44px;font-size:16px}
+    html.size-lg .time-badge,html.size-lg .pill{font-size:16px}
+    .reset-btn.is-armed{background:var(--danger);border-color:var(--danger);color:#fff}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 15c3 0 5 1.5 5 5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 5.5c-2 5-9 9.5-9 9.5z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 3-3M4 14l2 2 3-3M13 7h8M13 15h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  </defs></svg>
+  <div class="emergency-banner" role="region" aria-label="Safety notice" data-t="safetyBanner"></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-4.5-9-9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 5.5c-2 5-9 9.5-9 9.5z"></path>
+          <path d="M9 12h6"></path>
+          <path d="M12 9v6"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">Niramayah Vriddhah</h1>
+        <p class="brand-subtitle" data-t="brandSubtitle"></p>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" id="langEn" onclick="setLanguage('en')">English</button>
+      <button type="button" id="langHi" onclick="setLanguage('hi')">हिंदी</button>
+      <button type="button" id="viewSeniorBtn" data-t="seniorView" onclick="setView('senior')"></button>
+      <button type="button" id="viewFamilyBtn" data-t="familyView" onclick="setView('family')"></button>
+      <button type="button" id="sizeStd" data-t="sizeStd" onclick="setSize('std')"></button>
+      <button type="button" id="sizeLg" data-t="sizeLg" onclick="setSize('lg')"></button>
+    </div>
+  </header>
+
+  <div class="toast" id="liveNote" role="status" aria-live="polite"></div>
+
+  <div class="demo-bar" role="region" aria-label="Demo controls">
+    <strong data-t="demoTitle"></strong>
+    <button type="button" class="btn-warm" data-t="loadSampleBtn" onclick="loadSample()"></button>
+    <button type="button" class="reset-btn" data-t="resetBtn" onclick="resetDemo()"></button>
+    <div class="file-note hidden" id="fileNote" data-t="fileNote"></div>
+  </div>
+
+  <main class="container">
+
+    <!-- HERO + DAILY CHECK-IN WITH WARM FAMILY ILLUSTRATION -->
+    <section class="card hero" aria-labelledby="heroHeading">
+      <div class="hero-main">
+        <div class="eyebrow" data-t="heroEyebrow"></div>
+        <h2 id="heroHeading" data-t="heroHeading"></h2>
+        <p class="lead" data-t="heroLead"></p>
+        <button type="button" class="btn-primary btn-big" id="checkInBtn" aria-pressed="false" onclick="recordCheckIn()"><svg class="icon-svg" aria-hidden="true"><use href="#i-sun"/></svg><span id="checkInLabel"></span></button>
+        <div class="status-line" id="checkInStatus"></div>
+        <div class="notice-warm hidden" id="checkInReminder" data-t="checkInReminder"></div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="family-scene">
+          <svg viewBox="0 0 260 155" role="img" aria-labelledby="familySceneTitle">
+            <title id="familySceneTitle">Happy senior citizen spending warm time with family</title>
+            <rect x="8" y="8" width="244" height="139" rx="14" fill="#fffdf9" stroke="#d8d0c0" stroke-width="1.5"/>
+            <circle cx="44" cy="36" r="14" fill="#fde6b8"/>
+            <path d="M22 132 Q130 112 238 132 L238 143 L22 143 Z" fill="#e4efe8"/>
+
+            <!-- Elderly Gentleman (Mr. Sharma) -->
+            <circle cx="88" cy="64" r="18" fill="#f3c69f"/>
+            <path d="M71 58 Q88 43 105 58" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="82" cy="62" r="2" fill="#1b2620"/>
+            <circle cx="94" cy="62" r="2" fill="#1b2620"/>
+            <path d="M82 70 Q88 76 94 70" fill="none" stroke="#1b2620" stroke-width="2" stroke-linecap="round"/>
+            <path d="M62 128 C62 98, 114 98, 114 128 Z" fill="#1f5c3d"/>
+            <path d="M78 96 L88 108 L98 96" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Loving Heart Connection -->
+            <path d="M130 42 C126 36, 118 38, 118 44 C118 50, 130 57, 130 57 C130 57, 142 50, 142 44 C142 38, 134 36, 130 42 Z" fill="#dc2626"/>
+
+            <!-- Daughter (Anita) -->
+            <circle cx="164" cy="68" r="16" fill="#f1be93"/>
+            <path d="M148 64 Q164 46 180 64 L182 84 L146 84 Z" fill="#2d3a34"/>
+            <circle cx="164" cy="68" r="14" fill="#f1be93"/>
+            <circle cx="159" cy="66" r="1.8" fill="#1b2620"/>
+            <circle cx="169" cy="66" r="1.8" fill="#1b2620"/>
+            <path d="M159 73 Q164 78 169 73" fill="none" stroke="#1b2620" stroke-width="2" stroke-linecap="round"/>
+            <path d="M142 128 C142 100, 186 100, 186 128 Z" fill="#b45309"/>
+
+            <!-- Young Family Member / Grandchild -->
+            <circle cx="208" cy="84" r="12" fill="#f4caa4"/>
+            <path d="M197 79 Q208 68 219 79" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="204" cy="83" r="1.5" fill="#1b2620"/>
+            <circle cx="212" cy="83" r="1.5" fill="#1b2620"/>
+            <path d="M204 88 Q208 92 212 88" fill="none" stroke="#1b2620" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M191 128 C191 106, 225 106, 225 128 Z" fill="#2563eb"/>
+          </svg>
+          <div class="scene-caption" data-t="sceneCaption"></div>
+        </div>
+
+        <div class="meta-panel">
+          <div><strong data-t="dateLabel"></strong></div>
+          <div data-t="offlineNote"></div>
+          <div class="net-pill" id="netPill"></div>
+          <div style="margin-top: 8px; font-weight: 600; color: var(--ink);" id="progressSummary"></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" id="progressBar"><span id="progressFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jump" id="jumpNav" aria-label="Sections">
+      <button type="button" class="jump-card" onclick="jumpTo('remSection')"><span class="jicon"><svg class="icon-svg" aria-hidden="true"><use href="#i-list"/></svg></span><span><strong data-t="jump1"></strong><span class="small" data-t="jump1s"></span></span></button>
+      <button type="button" class="jump-card" onclick="jumpTo('helpSection')"><span class="jicon"><svg class="icon-svg" aria-hidden="true"><use href="#i-mic"/></svg></span><span><strong data-t="jump2"></strong><span class="small" data-t="jump2s"></span></span></button>
+      <button type="button" class="jump-card" onclick="jumpTo('contactsSection')"><span class="jicon"><svg class="icon-svg" aria-hidden="true"><use href="#i-people"/></svg></span><span><strong data-t="jump3"></strong><span class="small" data-t="jump3s"></span></span></button>
+    </nav>
+
+    <!-- PROTOTYPE NOTES -->
+    <details class="card notes-card">
+      <summary id="notesHeading" data-t="notesTitle"></summary>
+      <ul class="history" style="color: var(--ink); margin-top: 10px;">
+        <li data-t="notesSim"></li>
+        <li data-t="notesVoice"></li>
+        <li data-t="notesEmergency"></li>
+        <li data-t="notesProtocol"></li>
+      </ul>
+    </details>
+
+    <!-- SENIOR VIEW -->
+    <div id="seniorPanel">
+
+      <section class="card" id="remSection" aria-labelledby="remindersHeading">
+        <div class="eyebrow" data-t="remEyebrow"></div>
+        <h3 id="remindersHeading" data-t="remindersHeading"></h3>
+        <p class="lead" data-t="remindersLead"></p>
+        <div class="progress-wrap"><strong id="progressSummary2"></strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" id="progressBar2"><span id="progressFill2"></span></div></div>
+
+        <!-- Breakfast -->
+        <div class="reminder-card">
+          <div class="reminder-header">
+            <div class="reminder-title-group">
+              <div class="task-art" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8a4207" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h18"></path>
+                  <path d="M5 12a7 7 0 0 0 14 0"></path>
+                  <path d="M8 6c0-1.5 1-2 1-3"></path>
+                  <path d="M12 6c0-1.5 1-2 1-3"></path>
+                  <path d="M16 6c0-1.5 1-2 1-3"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="time-badge" data-t="timeMeal"></span>
+                <strong style="margin-left: 8px;" data-t="mealName"></strong>
+                <div class="small" style="margin-top: 4px;" data-t="mealDetail"></div>
+              </div>
+            </div>
+            <span class="pill" id="pill-meal"></span>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary rem-btn" data-rem="meal" data-val="1" aria-pressed="false" data-t="done" onclick="updateReminder('meal', true)"></button>
+            <button type="button" class="rem-btn" data-rem="meal" data-val="0" aria-pressed="false" data-t="notYet" onclick="updateReminder('meal', false)"></button>
+            <button type="button" class="btn-soft" onclick="speak('meal')"><svg class="icon-svg" aria-hidden="true"><use href="#i-speaker"/></svg><span data-t="readAloud"></span></button>
+            <button type="button" class="btn-warm" data-t="groceryOutBtn" onclick="reportOutOfStock('grocery')"></button>
+          </div>
+          <div class="notice-warm hidden" id="seniorGroceryStockAlert" role="status"></div>
+        </div>
+
+        <!-- Water -->
+        <div class="reminder-card">
+          <div class="reminder-header">
+            <div class="reminder-title-group">
+              <div class="task-art" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12l-1.5 17a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z"></path><path d="M7 10h10"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="time-badge" data-t="timeWater"></span>
+                <strong style="margin-left: 8px;" data-t="waterName"></strong>
+                <div class="small" style="margin-top: 4px;" data-t="waterDetail"></div>
+              </div>
+            </div>
+            <span class="pill" id="pill-water"></span>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary rem-btn" data-rem="water" data-val="1" aria-pressed="false" data-t="done" onclick="updateReminder('water', true)"></button>
+            <button type="button" class="rem-btn" data-rem="water" data-val="0" aria-pressed="false" data-t="notYet" onclick="updateReminder('water', false)"></button>
+            <button type="button" class="btn-soft" onclick="speak('water')"><svg class="icon-svg" aria-hidden="true"><use href="#i-speaker"/></svg><span data-t="readAloud"></span></button>
+          </div>
+        </div>
+
+        <!-- Medicine -->
+        <div class="reminder-card">
+          <div class="reminder-header">
+            <div class="reminder-title-group">
+              <div class="task-art" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f5c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+                  <path d="m8.5 8.5 7 7"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="time-badge" data-t="timeMed"></span>
+                <strong style="margin-left: 8px;" data-t="medName"></strong>
+                <div class="small" style="margin-top: 4px;" data-t="medDetail"></div>
+                <div class="small" data-t="medSafe"></div>
+              </div>
+            </div>
+            <span class="pill" id="pill-med"></span>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary rem-btn" data-rem="med" data-val="1" aria-pressed="false" data-t="done" onclick="updateReminder('med', true)"></button>
+            <button type="button" class="rem-btn" data-rem="med" data-val="0" aria-pressed="false" data-t="notYet" onclick="updateReminder('med', false)"></button>
+            <button type="button" class="btn-soft" onclick="speak('med')"><svg class="icon-svg" aria-hidden="true"><use href="#i-speaker"/></svg><span data-t="readAloud"></span></button>
+            <button type="button" class="btn-soft" data-t="needMedBtn" onclick="openMedicineRequest()"></button>
+            <button type="button" class="btn-warm" data-t="medOutBtn" onclick="reportOutOfStock('medicine')"></button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-warm" data-t="forgottenMedBtn" onclick="triggerForgottenMedicine()"></button>
+          </div>
+          <div class="small" style="margin-top: 6px;" data-t="nudgeHint"></div>
+          <div class="notice-warm hidden" id="seniorMedAlert" role="status"></div>
+          <div class="notice-warm hidden" id="seniorMedStockAlert" role="status"></div>
+        </div>
+      </section>
+
+      <section class="card" id="helpSection" aria-labelledby="helpHeading">
+        <div class="eyebrow" data-t="helpEyebrow"></div>
+        <h3 id="helpHeading" data-t="helpHeading"></h3>
+        <p class="lead" data-t="helpLead"></p>
+
+        <div class="action-row" style="margin-top: 0;">
+          <button type="button" class="btn-soft" id="speakBtn" aria-pressed="false" onclick="listenForRequest()"><svg class="icon-svg" aria-hidden="true"><use href="#i-mic"/></svg><span id="speakLabel" data-t="speakReqBtn"></span></button>
+          <button type="button" class="btn-soft" data-t="reRecordBtn" onclick="listenForRequest(true)"></button>
+          <button type="button" data-t="groceryPreset" onclick="applyGroceryNote()"></button>
+          <button type="button" data-t="medPreset" onclick="openMedicineRequest()"></button>
+          <button type="button" data-t="ridePreset" onclick="applyRideNote()"></button>
+          <button type="button" data-t="clearNoteBtn" onclick="resetNote()"></button>
+          <button type="button" class="btn-soft hidden" id="restoreBtn" data-t="restoreBtn" onclick="restoreNote()"></button>
+        </div>
+        <p class="small" style="margin: 10px 0 0;" data-t="voiceNote"></p>
+
+        <label class="field" for="requestInput" data-t="requestLabel"></label>
+        <textarea id="requestInput" rows="3"></textarea>
+
+        <div style="margin-top: 14px; font-size: 16px; font-weight: 600;" data-t="notifyLabel"></div>
+        <div class="small" id="notifySummary" style="margin-top:6px"></div>
+        <div class="chk-row">
+          <label class="chk"><input type="checkbox" id="chkAnita" onchange="toggleNotify('anita', this.checked)" /> <span data-t="nameAnita"></span></label>
+          <label class="chk"><input type="checkbox" id="chkRavi" onchange="toggleNotify('ravi', this.checked)" /> <span data-t="nameRavi"></span></label>
+          <label class="chk"><input type="checkbox" id="chkMeena" onchange="toggleNotify('meena', this.checked)" /> <span data-t="nameMeena"></span></label>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-big" data-t="sendReqBtn" onclick="submitRequest()"></button>
+        </div>
+        <div class="confirm hidden" id="confirmBox" role="group" aria-labelledby="confirmTitle">
+          <strong id="confirmTitle" data-t="confirmTitle"></strong>
+          <div class="small" id="confirmTo"></div>
+          <pre class="preview" id="confirmText"></pre>
+          <div class="action-row" style="margin-top:0">
+            <button type="button" class="btn-primary btn-big" data-t="confirmSendBtn" onclick="confirmSend()"></button>
+            <button type="button" class="btn-big" data-t="confirmEditBtn" onclick="cancelSend()"></button>
+          </div>
+        </div>
+        <p class="small" style="margin: 10px 0 0;" data-t="editReassurance"></p>
+      </section>
+
+      <section class="card" id="contactsSection" aria-labelledby="contactsHeading">
+        <div class="eyebrow" data-t="contactsEyebrow"></div>
+        <h3 id="contactsHeading" data-t="contactsHeading"></h3>
+        <p class="lead" data-t="contactsLead"></p>
+
+        <div class="grid-3">
+          <div class="tile contact-tile">
+            <div class="avatar-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+              </svg>
+            </div>
+            <div><strong data-t="nameAnita"></strong><div class="small" data-t="roleAnita"></div></div>
+          </div>
+          <div class="tile contact-tile">
+            <div class="avatar-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+              </svg>
+            </div>
+            <div><strong data-t="nameRavi"></strong><div class="small" data-t="roleRavi"></div></div>
+          </div>
+          <div class="tile contact-tile">
+            <div class="avatar-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+              </svg>
+            </div>
+            <div><strong data-t="nameMeena"></strong><div class="small" data-t="roleMeena"></div></div>
+          </div>
+        </div>
+
+        <p class="roadmap" data-t="roadmapNote"></p>
+
+        <div class="tracker">
+          <div class="eyebrow" data-t="seniorTrackerLabel"></div>
+          <div style="margin-top: 6px; font-weight: 600;" id="seniorRequestDisplay"></div>
+          <div class="small" id="seniorRequestTo"></div>
+          <div class="step-list" id="seniorStepList"></div>
+          <div class="small" style="margin-top: 8px;" id="seniorStageLine"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FAMILY VIEW -->
+    <div id="familyPanel" class="hidden">
+      <section class="card" aria-labelledby="familyHeading">
+        <div class="eyebrow" data-t="familyEyebrow"></div>
+        <h3 id="familyHeading" data-t="familyHeading"></h3>
+        <p class="lead" data-t="familyLead"></p>
+
+        <div class="eyebrow" style="color: var(--muted); margin-bottom: 6px;" data-t="glanceTitle"></div>
+        <div class="glance">
+          <div class="tile"><div class="small" data-t="glanceCheck"></div><strong id="gCheck"></strong></div>
+          <div class="tile"><div class="small" data-t="glanceMeal"></div><strong id="gMeal"></strong></div>
+          <div class="tile"><div class="small" data-t="glanceWater"></div><strong id="gWater"></strong></div>
+          <div class="tile"><div class="small" data-t="glanceMed"></div><strong id="gMed"></strong></div>
+        </div>
+
+        <div class="notice-warm hidden" id="familyCheckInReminder" data-t="familyNoCheckIn"></div>
+        <div class="notice-warm hidden" id="familyMedAlert" role="status"></div>
+        <div class="notice-warm hidden" id="familyStockAlert" role="status"></div>
+        <div class="notice-danger hidden" id="familyEmergencyAlert" role="status"></div>
+
+        <div class="tracker" style="margin-top: 14px;">
+          <div class="eyebrow" data-t="familyTrackerLabel"></div>
+          <div style="margin-top: 6px; font-weight: 600;" id="familyRequestDisplay"></div>
+          <div class="small" id="familyRequestTo"></div>
+          <div class="step-list" id="familyStepList"></div>
+
+          <div id="familyStageControls">
+            <label class="field" for="actorSelect" data-t="actingAs"></label>
+            <select id="actorSelect" onchange="setActor(this.value)">
+              <option value="anita"></option>
+              <option value="ravi"></option>
+              <option value="meena"></option>
+            </select>
+            <div class="action-row">
+              <button type="button" id="stageBtn0" onclick="setStage(0)"></button>
+              <button type="button" class="btn-soft" id="stageBtn1" onclick="setStage(1)"></button>
+              <button type="button" class="btn-warm" id="stageBtn2" onclick="setStage(2)"></button>
+              <button type="button" class="btn-primary" id="stageBtn3" onclick="setStage(3)"></button>
+            </div>
+            <p class="small" style="margin-top:12px" data-t="stageNote"></p>
+            <div class="eyebrow" style="color: var(--muted); margin-top: 14px;" data-t="historyLabel"></div>
+            <ul class="history" id="stageHistory"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FAMILY MESSAGE / HANDOFF (both views) -->
+    <section class="card" aria-labelledby="msgHeading">
+      <div class="eyebrow" data-t="msgEyebrow"></div>
+      <h3 id="msgHeading" data-t="msgHeading"></h3>
+      <p class="lead" data-t="msgLead"></p>
+      <div style="font-weight: 600;" id="updateNotifying"></div>
+      <pre class="preview" id="updatePreview"></pre>
+
+      <div class="action-row" style="margin-top: 0;">
+        <button type="button" class="btn-primary" data-t="copyBtn" onclick="copyUpdate()"></button>
+
+        <a class="btn-link btn-soft" id="smsLink" href="sms:">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-t="smsBtn"></span>
+        </a>
+
+        <a class="btn-link btn-soft" id="waLink" href="https://wa.me/" target="_blank" rel="noopener" onclick="checkWhatsApp(event)">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"></path>
+            <path d="M8.5 9.5c.3-.7.8-.8 1.2-.8h.6c.2 0 .5.1.6.4l.6 1.4c.1.2.1.5 0 .7l-.4.6c-.1.2-.2.4 0 .7.3.5.9 1.3 1.8 2.1.9.8 1.7 1.2 2.2 1.5.2.1.5.1.7-.1l.6-.6c.2-.2.4-.2.7-.1l1.4.7c.2.1.4.3.4.6 0 .4-.1 1-.6 1.4-.4.3-1 .5-1.7.4-.9-.1-2.2-.6-3.7-1.9-1.5-1.3-2.5-2.8-2.9-3.7-.3-.7-.1-1.3.1-1.6z"></path>
+          </svg>
+          <span data-t="waBtn"></span>
+        </a>
+
+        <a class="btn-link btn-soft" id="mailLink" href="mailto:">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 6-10 7L2 6"></path>
+          </svg>
+          <span data-t="mailBtn"></span>
+        </a>
+      </div>
+
+      <div class="eyebrow" style="color: var(--muted); margin-top: 18px;" data-t="handoffTitle"></div>
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="tile honest-sim">
+          <strong data-t="simLabel"></strong> <span data-t="simText"></span>
+        </div>
+        <div class="tile honest-real">
+          <strong data-t="realLabel"></strong> <span data-t="realText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY (both views) -->
+    <section class="card" aria-labelledby="emergencyHeading">
+      <div class="eyebrow" style="color: var(--danger);" data-t="emergencyEyebrow"></div>
+      <h3 id="emergencyHeading" data-t="emergencyHeading"></h3>
+      <p class="lead" data-t="emergencyLead"></p>
+
+      <div class="action-row" style="margin-top: 0;">
+        <a href="tel:112" class="btn-link btn-danger btn-big">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span data-t="call112Btn"></span>
+        </a>
+        <button type="button" class="btn-danger btn-big" data-t="alertFamilyBtn" onclick="notifyRegisteredContact()"></button>
+      </div>
+      <p class="small" style="margin: 10px 0 0;" data-t="emergencyProto"></p>
+
+      <div class="grid-2">
+        <div class="tile">
+          <div class="eyebrow" style="color: var(--muted);" data-t="regContactLabel"></div>
+          <div style="margin-top: 4px;"><strong data-t="nameAnita"></strong> <span class="small" data-t="regContactSub"></span></div>
+          <div style="margin-top: 6px; font-size: 16px; color: var(--muted);" id="regContactStatus"></div>
+        </div>
+        <div class="tile">
+          <div class="eyebrow" style="color: var(--muted);" data-t="doctorLabel"></div>
+          <div style="margin-top: 4px;"><strong data-t="doctorName"></strong> · <span data-t="clinicName"></span></div>
+          <div class="action-row">
+            <button type="button" class="btn-soft" onclick="informDoctor()">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span data-t="informDoctorBtn"></span>
+            </button>
+          </div>
+          <div style="margin-top: 6px; font-size: 15px; color: var(--muted);" id="doctorStatus"></div>
+        </div>
+      </div>
+
+      <div class="notice-danger hidden" id="emergencyLogBox" role="status"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div data-t="footerText"></div>
+    <button type="button" class="reset-btn" data-t="resetBtn" onclick="resetDemo()"></button>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        safetyBanner: "This is a non-medical companion tool. It never gives medical advice or medicine doses. In any medical emergency, call 112 directly.",
+        brandSubtitle: "Care beyond distance · Dignity beyond age",
+        restoreBtn: "Restore sample note",
+        listeningBtn: "Listening… tap to stop",
+        sizeStd: "Text: Standard",
+        sizeLg: "Text: Large",
+        demoTitle: "Demo controls",
+        loadSampleBtn: "Load sample morning",
+        fileNote: "Opened from a file: everything works, but live sync between two tabs needs http://localhost.",
+        sampleLoaded: "Sample morning loaded: checked in, breakfast and water done, medicine still to do, request accepted by Anita.",
+        jump1: "Daily routine", jump1s: "Breakfast, water, medicine",
+        jump2: "Need a hand?", jump2s: "Speak or type a request",
+        jump3: "Your people", jump3s: "Family and request status",
+        checkInBtnDone: "Checked in today",
+        ridePreset: "Clinic visit help",
+        rideDefault: "I have a visit at Shanti Clinic soon. Could someone come with me?",
+        noneSelected: "None selected",
+        confirmTitle: "Check before sending",
+        confirmSendBtn: "Yes, send to family",
+        confirmEditBtn: "No, let me edit",
+        roadmapNote: "Trusted Helper · Future roadmap preview: neighbours like Meena Aunty could become verified helpers with limited access. Not built in this demo.",
+        stageNote: "Only family or registered helpers can change these stages. The app never marks a request Accepted or Completed by itself.",
+        seniorView: "Senior View",
+        familyView: "Family View",
+        sceneCaption: "Warmth, dignity, and family togetherness",
+        dateLabel: "Saturday · 19 December 2026",
+        offlineNote: "Works offline in this browser",
+        online: "● Online",
+        offline: "● Offline",
+        progressSummary: (n) => `${n} of 3 daily tasks done`,
+
+        heroEyebrow: "A little help for today",
+        heroHeading: "Good morning, Mr. Sharma",
+        heroLead: "Big buttons, gentle reminders, and a simple way for your family to know how you are.",
+        checkInBtn: "I am fine — Daily Check-In",
+        checkInPending: "Check-in: waiting for today’s tap",
+        checkInDone: (t) => `Check-in: “I am fine” at ${t}`,
+        checkInReminder: "Your family is waiting to hear from you. Please tap “I am fine”.",
+
+        remEyebrow: "01 · Daily routine & medicine",
+        remindersHeading: "Today’s routine",
+        remindersLead: "Tap Done when you finish. Tap Not yet if it is still to do.",
+        timeMeal: "8:30 AM",
+        timeWater: "10:00 AM",
+        timeMed: "12:30 PM",
+        mealName: "Breakfast",
+        mealDetail: "A light, warm meal to start the day",
+        waterName: "Water break",
+        waterDetail: "A glass of water, taken slowly",
+        medName: "Medicine time",
+        medDetail: "Take only what your doctor has prescribed",
+        medSafe: "This app never suggests medicines or doses.",
+        done: "Done",
+        notYet: "Not yet",
+        readAloud: "Read aloud",
+        needMedBtn: "I need medicine",
+        groceryOutBtn: "Groceries out of stock",
+        medOutBtn: "Medicine out of stock",
+        forgottenMedBtn: "Forgotten medicine reminder",
+        nudgeHint: "In a real app this nudge would fire by itself after 12:30 PM. Here you can press it to show the idea.",
+        forgottenMedNotice: (tm) => `The 12:30 PM medicine is still “Not yet”. A reminder was added to the family update at ${tm}.`,
+        groceryStockNotice: (tm, who) => `Gentle reminder: Groceries are out of stock. Family (${who}) reminded at ${tm}.`,
+        medStockNotice: (tm, who) => `Gentle reminder: Prescribed medicine is out of stock. Family (${who}) reminded at ${tm} (follow doctor’s prescription only).`,
+        speechTexts: {
+          meal: "Breakfast at 8:30 AM. A light, warm meal to start the day.",
+          water: "Water break at 10:00 AM. Please take a glass of water, slowly.",
+          med: "Medicine time at 12:30 PM. Please take only what your doctor has prescribed."
+        },
+
+        helpEyebrow: "02 · Need a hand?",
+        helpHeading: "Need a hand with something?",
+        helpLead: "Speak, tap a quick note, or type. You can check and change the words before sending.",
+        speakReqBtn: "Speak request",
+        reRecordBtn: "Re-record",
+        groceryPreset: "Grocery note",
+        medPreset: "Medicine refill / help note",
+        clearNoteBtn: "Edit / Clear",
+        voiceNote: "Voice typing often needs Wi-Fi. Quick notes and typing always work offline.",
+        requestLabel: "Your message (check or change it before sending):",
+        notifyLabel: "Who should know?",
+        groceryDefault: "Milk and fruit are finished. Please bring some.",
+        medicineDefault: "I need medicine. Please help me check my 12:30 PM medicine or get a refill.",
+        sendReqBtn: "Send to family",
+        editReassurance: "You stay in control: nothing is sent until you tap Send.",
+        voiceListening: "Listening… please speak now.",
+        voiceHeard: "Got it. Please check the words, then send.",
+        voiceError: "Could not hear clearly. Try again, or type below.",
+        voiceOffline: "Voice typing needs internet here. Please type or use a quick note.",
+        micBlocked: "The microphone is blocked. Please type or use a quick note.",
+        voiceUnavailable: "Voice typing is not available in this browser. Please type or use a quick note.",
+        speechUnavailable: "Voice is not working on this device. Please read the words on screen.",
+        requestEmpty: "Please write a message or choose a quick note first.",
+        noRecipient: "Please choose at least one person to tell.",
+        requestSent: (tm) => `Saved for your family at ${tm}`,
+
+        contactsEyebrow: "03 · Your people",
+        contactsHeading: "People close to you",
+        contactsLead: "Sample contacts for this demo. No real phone numbers or personal data.",
+        nameSelf: "Mr. Sharma",
+        nameAnita: "Anita Sharma",
+        nameRavi: "Ravi Sharma",
+        nameMeena: "Meena Aunty",
+        roleAnita: "Daughter · Registered contact",
+        roleRavi: "Son",
+        roleMeena: "Trusted neighbour",
+        seniorTrackerLabel: "Latest request",
+        noRequest: "No request sent yet.",
+        toLine: (n) => `To: ${n}`,
+        stages: ["Sent", "Accepted", "In Progress", "Completed"],
+        stageLine: (l, w, tm) => `${l} · ${w} · ${tm}`,
+
+        familyEyebrow: "Family View",
+        familyHeading: "How is Mr. Sharma today?",
+        familyLead: "A quick look at check-in, routine, requests and alerts.",
+        glanceTitle: "Today at a glance",
+        glanceCheck: "Check-in",
+        glanceMeal: "Breakfast",
+        glanceWater: "Water",
+        glanceMed: "Medicine 12:30 PM",
+        familyNoCheckIn: "No check-in yet today. A quick phone call may help.",
+        familyTrackerLabel: "Active request",
+        actingAs: "Who is updating this request?",
+        historyLabel: "What has happened",
+
+        msgEyebrow: "Family update",
+        msgHeading: "Message for the family",
+        msgLead: "A short summary of what Mr. Sharma has done today. Read it, then share it.",
+        msgNotifying: (n) => `Telling: ${n}`,
+        copyBtn: "Copy family update",
+        smsBtn: "SMS",
+        waBtn: "WhatsApp",
+        mailBtn: "Email",
+        copied: "Copied. You can paste it into any app.",
+        copyFail: "Could not copy automatically. Please select the text and copy it.",
+        waOffline: "WhatsApp needs internet. Try SMS or Email, or copy the text.",
+        handoffTitle: "What is real and what is simulated",
+        simLabel: "Simulated here:",
+        simText: "“Notified” status, check-ins, alerts and request progress are saved only in this browser. Nothing is sent to anyone automatically.",
+        realLabel: "Real on your device:",
+        realText: "Copy, SMS, WhatsApp and Email open the apps already on your phone or computer with this text filled in. Nothing goes until you press Send there.",
+        msgSubject: "Update about Mr. Sharma",
+        msgHead: "Update about Mr. Sharma (Niramayah Vriddhah)",
+        msgTo: (n) => `For: ${n}`,
+        msgReq: (x) => `Request: ${x}`,
+        msgNoReq: "Request: none right now",
+        msgStatus: (l, w, tm) => `Status: ${l} (${w}, ${tm})`,
+        msgCheck: (s) => `Check-in: ${s}`,
+        msgRoutine: (a, b, c) => `Routine: breakfast ${a}, water ${b}, medicine ${c}`,
+        msgNudge: (tm) => `Medicine reminder: the 12:30 PM medicine is still not done (${tm})`,
+        msgGroceryOut: (tm) => `Out of stock: Groceries needed (${tm})`,
+        msgMedOut: (tm) => `Out of stock: Prescribed medicine refill needed (${tm})`,
+        msgEmerg: (tm) => `Alert: Anita Sharma was alerted at ${tm}`,
+        msgFoot: "Demo with sample data. In an emergency, call 112.",
+
+        emergencyEyebrow: "04 · Emergency help",
+        emergencyHeading: "Urgent help",
+        emergencyLead: "In an emergency, call 112 first. You can also alert your registered contact or a nearby clinic.",
+        emergencyProto: "Prototype: these alerts appear on screen only and nothing is really sent. In a real emergency, call 112.",
+        alertFamilyBtn: "Alert family now",
+        call112Btn: "Phone · Call 112",
+        regContactLabel: "Registered contact",
+        regContactSub: "(Daughter)",
+        regContactInitial: "Not alerted yet",
+        regContactAlerted: (tm) => `Alerted at ${tm}`,
+        doctorLabel: "Nearby doctor (sample)",
+        doctorName: "Dr. R. Verma",
+        clinicName: "Shanti Clinic",
+        informDoctorBtn: "Phone / inform doctor",
+        doctorInitial: "Sample contact ready",
+        doctorInformed: (tm) => `Informed at ${tm}`,
+        logPrefix: "Emergency log (demo):",
+        logFamily: (tm) => `Registered contact Anita Sharma (Daughter) alerted at ${tm}.`,
+        logDoctor: (tm) => `Sample clinic Dr. R. Verma (Shanti Clinic) informed at ${tm}.`,
+
+        notesTitle: "About this prototype",
+        notesSim: "This is a Class 8 prototype. Check-ins, alerts and request progress are saved only in this browser (local storage) and shown on screen. Nothing is sent to anyone automatically.",
+        notesVoice: "Voice typing may need Wi-Fi and a quiet room. Typing and quick notes work reliably offline.",
+        notesEmergency: "Real emergencies need a real call: dial 112 directly. This tool never replaces a doctor or emergency services.",
+        notesProtocol: "Single-tab view switching works offline on any file path; for cross-tab storage syncing across two tabs, serve via http://localhost rather than file:///.",
+
+        footerText: "Niramayah Vriddhah · Class 8 · Viksit Bharat demo · Fictional sample data",
+        resetBtn: "Reset demo",
+        resetAgain: "Tap again to reset",
+        resetDone: "Demo reset."
+      },
+      hi: {
+        safetyBanner: "यह केवल साथ देने वाला टूल है, डॉक्टर का विकल्प नहीं। यह दवाई की मात्रा या इलाज की सलाह नहीं देता। किसी भी आपात स्थिति में सीधे 112 पर कॉल करें।",
+        brandSubtitle: "दूरी से परे देखभाल · उम्र से परे सम्मान",
+        restoreBtn: "नमूना संदेश वापस लाएँ",
+        listeningBtn: "सुन रहा हूँ… रोकने के लिए दबाएँ",
+        sizeStd: "अक्षर: सामान्य",
+        sizeLg: "अक्षर: बड़े",
+        demoTitle: "डेमो नियंत्रण",
+        loadSampleBtn: "नमूना सुबह लोड करें",
+        fileNote: "फ़ाइल से खोला गया: सब चलेगा, पर दो टैब का लाइव सिंक http://localhost पर ही होगा।",
+        sampleLoaded: "नमूना सुबह लोड हुई: हालचाल दर्ज, नाश्ता और पानी हो गया, दवाई बाकी, अनीता ने अनुरोध स्वीकार किया।",
+        jump1: "रोज़ की दिनचर्या", jump1s: "नाश्ता, पानी, दवाई",
+        jump2: "कोई मदद चाहिए?", jump2s: "बोलें या लिखें",
+        jump3: "आपके अपने", jump3s: "परिवार और अनुरोध की स्थिति",
+        checkInBtnDone: "आज हालचाल दे दिया",
+        ridePreset: "क्लिनिक जाने में मदद",
+        rideDefault: "मुझे जल्दी शांति क्लिनिक जाना है। क्या कोई मेरे साथ चल सकता है?",
+        noneSelected: "कोई नहीं चुना",
+        confirmTitle: "भेजने से पहले देख लें",
+        confirmSendBtn: "हाँ, परिवार को भेजें",
+        confirmEditBtn: "नहीं, बदलना है",
+        roadmapNote: "भरोसेमंद सहायक · भविष्य की योजना: मीना आंटी जैसे पड़ोसी सीमित पहुँच वाले सत्यापित सहायक बन सकते हैं। इस डेमो में यह नहीं है।",
+        stageNote: "ये चरण सिर्फ़ परिवार या पंजीकृत सहायक बदल सकते हैं। ऐप खुद किसी अनुरोध को “स्वीकार” या “पूरा” नहीं करता।",
+        seniorView: "वरिष्ठ दृश्य",
+        familyView: "परिवार दृश्य",
+        sceneCaption: "स्नेह, सम्मान और परिवार का साथ",
+        dateLabel: "शनिवार · 19 दिसंबर 2026",
+        offlineNote: "इस ब्राउज़र में बिना इंटरनेट भी चलता है",
+        online: "● इंटरनेट चालू",
+        offline: "● इंटरनेट बंद",
+        progressSummary: (n) => `आज के 3 में से ${n} काम पूरे`,
+
+        heroEyebrow: "आज के लिए थोड़ी मदद",
+        heroHeading: "नमस्ते, श्री शर्मा",
+        heroLead: "बड़े बटन, हल्के रिमाइंडर, और परिवार को आपकी खबर देने का आसान तरीका।",
+        checkInBtn: "मैं ठीक हूँ — आज की खबर",
+        checkInPending: "हालचाल: आज का टैप बाकी है",
+        checkInDone: (t) => `हालचाल: “मैं ठीक हूँ” — ${t}`,
+        checkInReminder: "परिवार आपकी खबर का इंतज़ार कर रहा है। कृपया “मैं ठीक हूँ” दबाएँ।",
+
+        remEyebrow: "01 · रोज़ की दिनचर्या और दवाई",
+        remindersHeading: "आज की दिनचर्या",
+        remindersLead: "काम पूरा होने पर “हो गया” दबाएँ। बाकी हो तो “अभी नहीं” रहने दें।",
+        timeMeal: "सुबह 8:30",
+        timeWater: "सुबह 10:00",
+        timeMed: "दोपहर 12:30",
+        mealName: "नाश्ता",
+        mealDetail: "दिन की शुरुआत के लिए हल्का, गरम खाना",
+        waterName: "पानी का समय",
+        waterDetail: "धीरे-धीरे एक गिलास पानी",
+        medName: "दवाई का समय",
+        medDetail: "केवल वही दवाई लें जो डॉक्टर ने लिखी है",
+        medSafe: "यह ऐप कोई दवाई या मात्रा नहीं बताता।",
+        done: "हो गया",
+        notYet: "अभी नहीं",
+        readAloud: "सुनें",
+        needMedBtn: "मुझे दवाई चाहिए",
+        groceryOutBtn: "किराना खत्म हो गया",
+        medOutBtn: "दवाई खत्म हो गई",
+        forgottenMedBtn: "भूली हुई दवाई का रिमाइंडर",
+        nudgeHint: "असली ऐप में यह 12:30 के बाद अपने-आप होगा। यहाँ आप इसे दबाकर दिखा सकते हैं।",
+        forgottenMedNotice: (tm) => `12:30 की दवाई अभी “अभी नहीं” है। परिवार के अपडेट में ${tm} पर याद दिलाना जोड़ा गया।`,
+        groceryStockNotice: (tm, who) => `सौम्य रिमाइंडर: किराना सामान खत्म हो गया है। परिवार (${who}) को ${tm} पर याद दिलाया गया।`,
+        medStockNotice: (tm, who) => `सौम्य रिमाइंडर: निर्धारित दवाई खत्म हो गई है। परिवार (${who}) को ${tm} पर याद दिलाया गया (केवल डॉक्टर के पर्चे के अनुसार लें)।`,
+        speechTexts: {
+          meal: "सुबह साढ़े आठ बजे नाश्ता। दिन की शुरुआत के लिए हल्का, गरम खाना खाइए।",
+          water: "सुबह दस बजे पानी का समय। कृपया धीरे-धीरे एक गिलास पानी पीजिए।",
+          med: "दोपहर साढ़े बारह बजे दवाई का समय। केवल वही दवाई लीजिए जो डॉक्टर ने लिखी है।"
+        },
+
+        helpEyebrow: "02 · कोई मदद चाहिए?",
+        helpHeading: "किसी चीज़ में मदद चाहिए?",
+        helpLead: "बोलें, तैयार संदेश चुनें या लिखें। भेजने से पहले शब्द देख और बदल सकते हैं।",
+        speakReqBtn: "बोलकर बताएँ",
+        reRecordBtn: "दोबारा बोलें",
+        groceryPreset: "किराना संदेश",
+        medPreset: "दवाई मंगवाना / मदद संदेश",
+        clearNoteBtn: "बदलें / मिटाएँ",
+        voiceNote: "बोलकर लिखने के लिए अक्सर इंटरनेट चाहिए। तैयार संदेश और टाइपिंग बिना इंटरनेट भी चलते हैं।",
+        requestLabel: "आपका संदेश (भेजने से पहले देखें या बदलें):",
+        notifyLabel: "किसे बताना है?",
+        groceryDefault: "दूध और फल खत्म हो गए हैं। कृपया ले आइए।",
+        medicineDefault: "मुझे दवाई चाहिए। कृपया 12:30 की दवाई देख लें या नई दवाई मंगवा दें।",
+        sendReqBtn: "परिवार को भेजें",
+        editReassurance: "फ़ैसला आपका है: “भेजें” दबाने से पहले कुछ नहीं जाता।",
+        voiceListening: "सुन रहा हूँ… कृपया बोलिए।",
+        voiceHeard: "समझ गया। शब्द देख लें, फिर भेजें।",
+        voiceError: "आवाज़ साफ़ नहीं आई। दोबारा बोलिए या नीचे लिखिए।",
+        voiceOffline: "यहाँ बोलकर लिखने के लिए इंटरनेट चाहिए। कृपया लिखिए या तैयार संदेश चुनिए।",
+        micBlocked: "माइक्रोफ़ोन बंद है। कृपया लिखिए या तैयार संदेश चुनिए।",
+        voiceUnavailable: "इस ब्राउज़र में बोलकर लिखना नहीं है। कृपया लिखिए या तैयार संदेश चुनिए।",
+        speechUnavailable: "इस डिवाइस पर आवाज़ नहीं चल रही। कृपया स्क्रीन पर पढ़ लीजिए।",
+        requestEmpty: "पहले कुछ लिखिए या तैयार संदेश चुनिए।",
+        noRecipient: "कम से कम एक व्यक्ति चुनिए।",
+        requestSent: (tm) => `परिवार के लिए सहेजा गया — ${tm}`,
+
+        contactsEyebrow: "03 · आपके अपने",
+        contactsHeading: "आपके करीबी लोग",
+        contactsLead: "यह डेमो के नमूना संपर्क हैं। कोई असली नंबर या निजी जानकारी नहीं है।",
+        nameSelf: "श्री शर्मा",
+        nameAnita: "अनीता शर्मा",
+        nameRavi: "रवि शर्मा",
+        nameMeena: "मीना आंटी",
+        roleAnita: "बेटी · पंजीकृत संपर्क",
+        roleRavi: "बेटा",
+        roleMeena: "भरोसेमंद पड़ोसी",
+        seniorTrackerLabel: "नवीनतम अनुरोध",
+        noRequest: "अभी कोई अनुरोध नहीं भेजा गया।",
+        toLine: (n) => `किसे: ${n}`,
+        stages: ["भेजा गया", "स्वीकार किया", "जारी है", "पूरा हुआ"],
+        stageLine: (l, w, tm) => `${l} · ${w} · ${tm}`,
+
+        familyEyebrow: "परिवार दृश्य",
+        familyHeading: "आज श्री शर्मा कैसे हैं?",
+        familyLead: "हालचाल, दिनचर्या, अनुरोध और सूचनाओं पर एक नज़र।",
+        glanceTitle: "आज एक नज़र में",
+        glanceCheck: "हालचाल",
+        glanceMeal: "नाश्ता",
+        glanceWater: "पानी",
+        glanceMed: "दवाई 12:30",
+        familyNoCheckIn: "आज का हालचाल अभी नहीं आया। एक बार फ़ोन करके पूछ लीजिए।",
+        familyTrackerLabel: "चालू अनुरोध",
+        actingAs: "यह अनुरोध कौन अपडेट कर रहा है?",
+        historyLabel: "अब तक क्या हुआ",
+
+        msgEyebrow: "परिवार के लिए अपडेट",
+        msgHeading: "परिवार के लिए संदेश",
+        msgLead: "आज श्री शर्मा ने जो किया, उसका छोटा सार। पढ़ लें, फिर साझा करें।",
+        msgNotifying: (n) => `इन्हें बताना है: ${n}`,
+        copyBtn: "अपडेट कॉपी करें",
+        smsBtn: "SMS",
+        waBtn: "WhatsApp",
+        mailBtn: "ईमेल",
+        copied: "कॉपी हो गया। किसी भी ऐप में चिपका सकते हैं।",
+        copyFail: "अपने-आप कॉपी नहीं हो सका। कृपया लिखा हुआ चुनकर कॉपी करें।",
+        waOffline: "WhatsApp के लिए इंटरनेट चाहिए। SMS या ईमेल आज़माएँ, या टेक्स्ट कॉपी करें।",
+        handoffTitle: "क्या असली है और क्या डेमो",
+        simLabel: "यहाँ डेमो में:",
+        simText: "“सूचित किया गया” की स्थिति, हालचाल, अलर्ट और अनुरोध की प्रगति सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं। किसी को अपने-आप कुछ नहीं भेजा जाता।",
+        realLabel: "आपके डिवाइस पर असली:",
+        realText: "कॉपी, SMS, WhatsApp और ईमेल आपके फ़ोन या कंप्यूटर के ऐप खोलते हैं, यही टेक्स्ट भरकर। वहाँ “भेजें” दबाने तक कुछ नहीं जाता।",
+        msgSubject: "श्री शर्मा के बारे में अपडेट",
+        msgHead: "श्री शर्मा के बारे में अपडेट (निरामय वृद्धः)",
+        msgTo: (n) => `इनके लिए: ${n}`,
+        msgReq: (x) => `अनुरोध: ${x}`,
+        msgNoReq: "अनुरोध: अभी कोई नहीं",
+        msgStatus: (l, w, tm) => `स्थिति: ${l} (${w}, ${tm})`,
+        msgCheck: (s) => `हालचाल: ${s}`,
+        msgRoutine: (a, b, c) => `दिनचर्या: नाश्ता ${a}, पानी ${b}, दवाई ${c}`,
+        msgNudge: (tm) => `दवाई याद दिलाना: 12:30 की दवाई अभी बाकी है (${tm})`,
+        msgGroceryOut: (tm) => `स्टॉक खत्म: किराना सामान चाहिए (${tm})`,
+        msgMedOut: (tm) => `स्टॉक खत्म: निर्धारित दवाई मंगवानी है (${tm})`,
+        msgEmerg: (tm) => `अलर्ट: अनीता शर्मा को ${tm} पर सूचित किया गया`,
+        msgFoot: "यह नमूना डेटा वाला डेमो है। आपात स्थिति में 112 पर कॉल करें।",
+
+        emergencyEyebrow: "04 · आपात मदद",
+        emergencyHeading: "तुरंत मदद",
+        emergencyLead: "आपात स्थिति में सबसे पहले 112 पर कॉल करें। आप पंजीकृत संपर्क या पास के क्लिनिक को भी बता सकते हैं।",
+        emergencyProto: "प्रोटोटाइप: ये सूचनाएँ सिर्फ़ स्क्रीन पर दिखती हैं, असल में कुछ भेजा नहीं जाता। असली आपात स्थिति में 112 पर कॉल करें।",
+        alertFamilyBtn: "परिवार को तुरंत बताएँ",
+        call112Btn: "फ़ोन · 112 कॉल",
+        regContactLabel: "पंजीकृत संपर्क",
+        regContactSub: "(बेटी)",
+        regContactInitial: "अभी सूचित नहीं किया",
+        regContactAlerted: (tm) => `सूचित किया गया — ${tm}`,
+        doctorLabel: "पास के डॉक्टर (नमूना)",
+        doctorName: "डॉ. आर. वर्मा",
+        clinicName: "शांति क्लिनिक",
+        informDoctorBtn: "फ़ोन / डॉक्टर को बताएँ",
+        doctorInitial: "नमूना संपर्क तैयार",
+        doctorInformed: (tm) => `सूचित किया गया — ${tm}`,
+        logPrefix: "आपात रिकॉर्ड (डेमो):",
+        logFamily: (tm) => `पंजीकृत संपर्क अनीता शर्मा (बेटी) को सूचित किया गया — ${tm}।`,
+        logDoctor: (tm) => `नमूना क्लिनिक डॉ. आर. वर्मा (शांति क्लिनिक) को सूचित किया गया — ${tm}।`,
+
+        notesTitle: "इस प्रोटोटाइप के बारे में",
+        notesSim: "यह कक्षा 8 का प्रोटोटाइप है। हालचाल, अलर्ट और अनुरोध की प्रगति सिर्फ़ इसी ब्राउज़र (लोकल स्टोरेज) में सहेजी जाती है और स्क्रीन पर दिखती है। किसी को अपने-आप कुछ नहीं भेजा जाता।",
+        notesVoice: "बोलकर लिखने के लिए इंटरनेट और शांत जगह चाहिए हो सकती है। टाइपिंग और तैयार संदेश बिना इंटरनेट भरोसे से चलते हैं।",
+        notesEmergency: "असली आपात स्थिति में असली कॉल करें: सीधे 112 डायल करें। यह टूल डॉक्टर या आपात सेवाओं की जगह नहीं लेता।",
+        notesProtocol: "एक ही टैब में दृश्य बदलना किसी भी पाथ पर ऑफ़लाइन चलता है; दो टैब के बीच स्टोरेज सिंक के लिए file:/// के बजाय http://localhost का उपयोग करें।",
+
+        footerText: "निरामय वृद्धः · कक्षा 8 · विकसित भारत डेमो · काल्पनिक नमूना डेटा",
+        resetBtn: "डेमो रीसेट करें",
+        resetAgain: "रीसेट के लिए फिर दबाएँ",
+        resetDone: "डेमो रीसेट हो गया।"
+      }
+    };
+
+    const PEOPLE = ["anita", "ravi", "meena"];
+    const STORE_KEY = "niramayah-demo-v2";
+    const $ = (id) => document.getElementById(id);
+
+    function freshState() {
+      return {
+        reminders: { meal: false, water: false, med: false },
+        checkInTime: null,
+        request: null,
+        stageIndex: 0,
+        stageLog: [],
+        actor: "anita",
+        notify: { anita: true, ravi: true, meena: false },
+        medNudgeTime: null,
+        outOfStock: { groceryTime: null, medicineTime: null },
+        alerts: []
+      };
+    }
+
+    const state = Object.assign({ lang: "en", view: "senior", size: "std" }, freshState());
+
+    function saveState() {
+      try {
+        const { lang, view, size, ...shared } = state;
+        localStorage.setItem(STORE_KEY, JSON.stringify(shared));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (saved) {
+          Object.assign(state, saved);
+          state.outOfStock = Object.assign({ groceryTime: null, medicineTime: null }, state.outOfStock);
+        }
+      } catch (e) {}
+    }
+
+    function commit() {
+      saveState();
+      render();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORE_KEY) {
+        loadState();
+        render();
+      }
+    });
+    window.addEventListener("online", () => render());
+    window.addEventListener("offline", () => render());
+
+    function formatTime(ms) {
+      return new Date(ms).toLocaleTimeString(
+        state.lang === "hi" ? "hi-IN" : "en-IN",
+        { hour: "numeric", minute: "2-digit" }
+      );
+    }
+
+    function nameOf(id) {
+      const key = "name" + id.charAt(0).toUpperCase() + id.slice(1);
+      return copy[state.lang][key];
+    }
+
+    function recipients() {
+      return state.request ? state.request.to : PEOPLE.filter((id) => state.notify[id]);
+    }
+
+    let noteTimer;
+    function showNote(msg) {
+      const el = $("liveNote");
+      el.textContent = msg;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { el.textContent = ""; }, 7000);
+    }
+
+    function swapDefault(text, from, to) {
+      for (const k of ["groceryDefault", "medicineDefault", "rideDefault"]) {
+        if (text === copy[from][k]) return copy[to][k];
+      }
+      return text;
+    }
+
+    function setLanguage(lang) {
+      const prev = state.lang;
+      const input = $("requestInput");
+      input.value = swapDefault(input.value, prev, lang);
+      if (state.request) state.request.text = swapDefault(state.request.text, prev, lang);
+      state.lang = lang;
+      saveState();
+      render();
+    }
+
+    function setView(view) {
+      state.view = view;
+      render();
+    }
+
+    function recordCheckIn() {
+      state.checkInTime = Date.now();
+      commit();
+      showNote(copy[state.lang].checkInDone(formatTime(state.checkInTime)));
+    }
+
+    function updateReminder(key, completed) {
+      state.reminders[key] = completed;
+      if (key === "med" && completed) {
+        state.medNudgeTime = null;
+        state.outOfStock.medicineTime = null;
+      }
+      if (key === "meal" && completed) {
+        state.outOfStock.groceryTime = null;
+      }
+      commit();
+    }
+
+    function triggerForgottenMedicine() {
+      state.reminders.med = false;
+      state.medNudgeTime = Date.now();
+      commit();
+      showNote(copy[state.lang].forgottenMedNotice(formatTime(state.medNudgeTime)));
+    }
+
+    function reportOutOfStock(kind) {
+      const t = copy[state.lang];
+      const now = Date.now();
+      const whoNames = recipients().map(nameOf).join(", ") || t.nameAnita;
+      if (kind === "grocery") {
+        state.outOfStock.groceryTime = now;
+        commit();
+        showNote(t.groceryStockNotice(formatTime(now), whoNames));
+      } else {
+        state.reminders.med = false;
+        state.outOfStock.medicineTime = now;
+        commit();
+        showNote(t.medStockNotice(formatTime(now), whoNames));
+      }
+    }
+
+    function openMedicineRequest() {
+      const input = $("requestInput");
+      state.view = "senior";
+      state.notify.anita = true;
+      input.value = copy[state.lang].medicineDefault;
+      saveState();
+      render();
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    }
+
+    function applyGroceryNote() {
+      $("requestInput").value = copy[state.lang].groceryDefault;
+      updateRestore();
+    }
+
+    let lastCleared = "";
+    function resetNote() {
+      const i = $("requestInput");
+      if (i.value.trim()) lastCleared = i.value;
+      i.value = "";
+      updateRestore();
+      i.focus();
+    }
+
+    function restoreNote() {
+      const i = $("requestInput");
+      i.value = lastCleared || copy[state.lang].groceryDefault;
+      lastCleared = "";
+      updateRestore();
+      i.focus();
+    }
+
+    function updateRestore() {
+      $("restoreBtn").classList.toggle("hidden", !!$("requestInput").value.trim());
+    }
+
+    function toggleNotify(id, on) {
+      state.notify[id] = on;
+      commit();
+    }
+
+    let pendingSend = null;
+
+    function submitRequest() {
+      const t = copy[state.lang];
+      const text = $("requestInput").value.trim();
+      const to = PEOPLE.filter((id) => state.notify[id]);
+      if (!text) { showNote(t.requestEmpty); return; }
+      if (!to.length) { showNote(t.noRecipient); return; }
+      pendingSend = { text, to };
+      render();
+      $("confirmBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function confirmSend() {
+      if (!pendingSend) return;
+      const t = copy[state.lang];
+      const now = Date.now();
+      state.request = { text: pendingSend.text, to: pendingSend.to, sentAt: now };
+      state.stageIndex = 0;
+      state.stageLog = [{ idx: 0, who: "self", time: now }];
+      pendingSend = null;
+      commit();
+      showNote(t.requestSent(formatTime(now)));
+    }
+
+    function cancelSend() {
+      pendingSend = null;
+      render();
+      $("requestInput").focus();
+    }
+
+    function setActor(who) {
+      state.actor = who;
+      commit();
+    }
+
+    function setStage(idx) {
+      if (!state.request) return;
+      state.stageIndex = idx;
+      state.stageLog.push({ idx, who: state.actor, time: Date.now() });
+      commit();
+    }
+
+    function notifyRegisteredContact() {
+      state.alerts.unshift({ type: "family", time: Date.now() });
+      commit();
+    }
+
+    function informDoctor() {
+      state.alerts.unshift({ type: "doctor", time: Date.now() });
+      commit();
+    }
+
+    let resetArmed = false, resetTimer;
+    function disarmReset() {
+      if (!resetArmed) return;
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      render();
+    }
+
+    function resetDemo() {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetTimer = setTimeout(disarmReset, 5000);
+        render();
+        showNote(copy[state.lang].resetAgain);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      Object.assign(state, freshState());
+      pendingSend = null;
+      lastCleared = "";
+      $("requestInput").value = copy[state.lang].groceryDefault;
+      commit();
+      showNote(copy[state.lang].resetDone);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (resetArmed && !e.target.closest(".reset-btn")) disarmReset();
+    });
+
+    function setSize(sz) {
+      state.size = sz;
+      render();
+    }
+
+    function jumpTo(id) {
+      const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $(id).scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    }
+
+    function applyRideNote() {
+      $("requestInput").value = copy[state.lang].rideDefault;
+      updateRestore();
+    }
+
+    function loadSample() {
+      const t = copy[state.lang];
+      const now = Date.now(), H = 3600000, M = 60000;
+      Object.assign(state, freshState());
+      state.checkInTime = now - 4 * H;
+      state.reminders = { meal: true, water: true, med: false };
+      state.notify = { anita: true, ravi: true, meena: false };
+      const text = t.groceryDefault;
+      state.request = { text, to: ["anita", "ravi"], sentAt: now - 90 * M };
+      state.stageIndex = 1;
+      state.stageLog = [
+        { idx: 0, who: "self", time: now - 90 * M },
+        { idx: 1, who: "anita", time: now - 60 * M }
+      ];
+      pendingSend = null;
+      $("requestInput").value = text;
+      commit();
+      showNote(t.sampleLoaded);
+    }
+
+    let cachedVoices = [];
+    function loadVoices() {
+      if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices();
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(key) {
+      const t = copy[state.lang];
+      if (!("speechSynthesis" in window)) { showNote(t.speechUnavailable); return; }
+      if (!cachedVoices.length) loadVoices();
+      const voices = cachedVoices;
+      if (state.lang === "hi" && voices.length && !voices.some((v) => v.lang.toLowerCase().startsWith("hi"))) {
+        showNote(t.speechUnavailable);
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t.speechTexts[key]);
+      u.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+      u.onerror = () => showNote(t.speechUnavailable);
+      window.speechSynthesis.speak(u);
+    }
+
+    let recognizer = null;
+    let listening = false;
+    function setListening(on) {
+      listening = on;
+      const t = copy[state.lang];
+      $("speakBtn").classList.toggle("is-listening", on);
+      $("speakBtn").setAttribute("aria-pressed", String(on));
+      $("speakLabel").textContent = on ? t.listeningBtn : t.speakReqBtn;
+    }
+
+    function listenForRequest(restart) {
+      const t = copy[state.lang];
+      const input = $("requestInput");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (listening && recognizer && !restart) { recognizer.abort(); return; }
+      if (!SR) { showNote(t.voiceUnavailable); input.focus(); return; }
+      if (!navigator.onLine) { showNote(t.voiceOffline); input.focus(); return; }
+      if (recognizer) recognizer.abort();
+      recognizer = new SR();
+      recognizer.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+      recognizer.onstart = () => { setListening(true); showNote(t.voiceListening); };
+      recognizer.onend = () => setListening(false);
+      recognizer.onresult = (e) => {
+        const spoken = e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript;
+        if (spoken) { input.value = spoken; updateRestore(); showNote(t.voiceHeard); }
+      };
+      recognizer.onerror = (e) => {
+        setListening(false);
+        if (e.error === "aborted") return;
+        if (e.error === "network") showNote(t.voiceOffline);
+        else if (e.error === "not-allowed" || e.error === "service-not-allowed") showNote(t.micBlocked);
+        else showNote(t.voiceError);
+      };
+      recognizer.onnomatch = () => showNote(t.voiceError);
+      try { recognizer.start(); } catch (e) { setListening(false); showNote(t.voiceError); }
+    }
+
+    function buildUpdate() {
+      const t = copy[state.lang];
+      const status = (on) => (on ? t.done : t.notYet);
+      const lines = [t.msgHead, t.msgTo(recipients().map(nameOf).join(", ") || t.noneSelected), ""];
+
+      if (state.request) {
+        lines.push(t.msgReq(state.request.text));
+        const last = state.stageLog[state.stageLog.length - 1];
+        if (last) lines.push(t.msgStatus(t.stages[last.idx], nameOf(last.who), formatTime(last.time)));
+      } else {
+        lines.push(t.msgNoReq);
+      }
+      lines.push(t.msgCheck(state.checkInTime ? formatTime(state.checkInTime) : t.notYet));
+      lines.push(t.msgRoutine(status(state.reminders.meal), status(state.reminders.water), status(state.reminders.med)));
+      if (state.medNudgeTime && !state.reminders.med) lines.push(t.msgNudge(formatTime(state.medNudgeTime)));
+      if (state.outOfStock.groceryTime) lines.push(t.msgGroceryOut(formatTime(state.outOfStock.groceryTime)));
+      if (state.outOfStock.medicineTime) lines.push(t.msgMedOut(formatTime(state.outOfStock.medicineTime)));
+      const fam = state.alerts.find((a) => a.type === "family");
+      if (fam) lines.push(t.msgEmerg(formatTime(fam.time)));
+      lines.push("", t.msgFoot);
+      return lines.join("\n");
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyUpdate() {
+      const t = copy[state.lang];
+      const text = buildUpdate();
+      const good = () => showNote(t.copied);
+      const fallback = () => { if (legacyCopy(text)) good(); else showNote(t.copyFail); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(good, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function checkWhatsApp(e) {
+      if (!navigator.onLine) {
+        e.preventDefault();
+        showNote(copy[state.lang].waOffline);
+      }
+    }
+
+    function renderSteps(hostId, labels, show) {
+      const host = $(hostId);
+      host.innerHTML = "";
+      if (!show) return;
+      labels.forEach((label, idx) => {
+        const chip = document.createElement("span");
+        const cls = idx < state.stageIndex ? " step-done" : idx === state.stageIndex ? " step-current" : "";
+        chip.className = "step" + cls;
+        if (idx === state.stageIndex) chip.setAttribute("aria-current", "step");
+        const n = document.createElement("span");
+        n.className = "step-n";
+        n.textContent = idx < state.stageIndex ? "✓" : String(idx + 1);
+        const l = document.createElement("span");
+        l.textContent = label;
+        chip.appendChild(n);
+        chip.appendChild(l);
+        host.appendChild(chip);
+      });
+    }
+
+    function render() {
+      const t = copy[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        el.textContent = t[el.dataset.t];
+      });
+
+      $("langEn").classList.toggle("is-selected", state.lang === "en");
+      $("langHi").classList.toggle("is-selected", state.lang === "hi");
+      $("viewSeniorBtn").classList.toggle("is-selected", state.view === "senior");
+      $("viewFamilyBtn").classList.toggle("is-selected", state.view === "family");
+      $("seniorPanel").classList.toggle("hidden", state.view !== "senior");
+      $("familyPanel").classList.toggle("hidden", state.view !== "family");
+
+      const net = $("netPill");
+      net.textContent = navigator.onLine ? t.online : t.offline;
+      net.className = "net-pill " + (navigator.onLine ? "net-on" : "net-off");
+
+      let doneCount = 0;
+      ["meal", "water", "med"].forEach((key) => {
+        const isDone = state.reminders[key];
+        if (isDone) doneCount += 1;
+        const pill = $("pill-" + key);
+        pill.textContent = isDone ? t.done : t.notYet;
+        pill.className = "pill" + (isDone ? " pill-done" : "");
+        pill.closest(".reminder-card").classList.toggle("is-done", isDone);
+      });
+      $("progressSummary").textContent = t.progressSummary(doneCount);
+      $("gMeal").textContent = state.reminders.meal ? t.done : t.notYet;
+      $("gWater").textContent = state.reminders.water ? t.done : t.notYet;
+      $("gMed").textContent = state.reminders.med ? t.done : t.notYet;
+
+      const checkedIn = !!state.checkInTime;
+      $("checkInStatus").textContent = checkedIn ? t.checkInDone(formatTime(state.checkInTime)) : t.checkInPending;
+      $("gCheck").textContent = checkedIn ? formatTime(state.checkInTime) : t.notYet;
+      $("checkInReminder").classList.toggle("hidden", checkedIn);
+      $("familyCheckInReminder").classList.toggle("hidden", checkedIn);
+
+      const nudge = state.medNudgeTime && !state.reminders.med;
+      const nudgeText = nudge ? t.forgottenMedNotice(formatTime(state.medNudgeTime)) : "";
+      $("seniorMedAlert").textContent = nudgeText;
+      $("familyMedAlert").textContent = nudgeText;
+      $("seniorMedAlert").classList.toggle("hidden", !nudge);
+      $("familyMedAlert").classList.toggle("hidden", !nudge);
+
+      const whoNames = recipients().map(nameOf).join(", ") || t.nameAnita;
+      const gStock = !!state.outOfStock.groceryTime;
+      const mStock = !!state.outOfStock.medicineTime;
+      const gStockText = gStock ? t.groceryStockNotice(formatTime(state.outOfStock.groceryTime), whoNames) : "";
+      const mStockText = mStock ? t.medStockNotice(formatTime(state.outOfStock.medicineTime), whoNames) : "";
+
+      $("seniorGroceryStockAlert").textContent = gStockText;
+      $("seniorGroceryStockAlert").classList.toggle("hidden", !gStock);
+      $("seniorMedStockAlert").textContent = mStockText;
+      $("seniorMedStockAlert").classList.toggle("hidden", !mStock);
+
+      const combinedFamStock = [gStockText, mStockText].filter(Boolean).join(" ");
+      $("familyStockAlert").textContent = combinedFamStock;
+      $("familyStockAlert").classList.toggle("hidden", !combinedFamStock);
+
+      $("chkAnita").checked = !!state.notify.anita;
+      $("chkRavi").checked = !!state.notify.ravi;
+      $("chkMeena").checked = !!state.notify.meena;
+
+      const req = state.request;
+      const last = state.stageLog[state.stageLog.length - 1];
+      const toText = req ? t.toLine(req.to.map(nameOf).join(", ")) : "";
+      $("seniorRequestDisplay").textContent = req ? req.text : t.noRequest;
+      $("familyRequestDisplay").textContent = req ? req.text : t.noRequest;
+      $("seniorRequestTo").textContent = toText;
+      $("familyRequestTo").textContent = toText;
+      $("seniorStageLine").textContent = req && last ? t.stageLine(t.stages[last.idx], nameOf(last.who), formatTime(last.time)) : "";
+      renderSteps("seniorStepList", t.stages, !!req);
+      renderSteps("familyStepList", t.stages, !!req);
+
+      $("familyStageControls").classList.toggle("hidden", !req);
+      $("actorSelect").value = state.actor;
+      t.stages.forEach((label, i) => {
+        const b = $("stageBtn" + i);
+        b.textContent = label;
+        b.classList.toggle("is-selected", !!state.request && i === state.stageIndex);
+        b.setAttribute("aria-pressed", String(!!state.request && i === state.stageIndex));
+      });
+      const history = $("stageHistory");
+      history.innerHTML = "";
+      state.stageLog.slice().reverse().forEach((entry) => {
+        const li = document.createElement("li");
+        li.textContent = t.stageLine(t.stages[entry.idx], nameOf(entry.who), formatTime(entry.time));
+        history.appendChild(li);
+      });
+
+      const text = buildUpdate();
+      const encoded = encodeURIComponent(text);
+      $("updateNotifying").textContent = t.msgNotifying(recipients().map(nameOf).join(", ") || t.noneSelected);
+      $("updatePreview").textContent = text;
+      $("smsLink").href = "sms:?body=" + encoded;
+      $("waLink").href = "https://wa.me/?text=" + encoded;
+      $("mailLink").href = "mailto:?subject=" + encodeURIComponent(t.msgSubject) + "&body=" + encoded;
+
+      const latestFamily = state.alerts.find((a) => a.type === "family");
+      const latestDoctor = state.alerts.find((a) => a.type === "doctor");
+      $("regContactStatus").textContent = latestFamily ? t.regContactAlerted(formatTime(latestFamily.time)) : t.regContactInitial;
+      $("doctorStatus").textContent = latestDoctor ? t.doctorInformed(formatTime(latestDoctor.time)) : t.doctorInitial;
+
+      const hasAlerts = state.alerts.length > 0;
+      const logBox = $("emergencyLogBox");
+      const famBox = $("familyEmergencyAlert");
+      logBox.innerHTML = "";
+      famBox.innerHTML = "";
+      if (hasAlerts) {
+        [logBox, famBox].forEach((box) => {
+          const head = document.createElement("strong");
+          head.textContent = t.logPrefix;
+          box.appendChild(head);
+          state.alerts.forEach((a) => {
+            const line = document.createElement("div");
+            line.textContent = a.type === "family" ? t.logFamily(formatTime(a.time)) : t.logDoctor(formatTime(a.time));
+            box.appendChild(line);
+          });
+        });
+      }
+      logBox.classList.toggle("hidden", !hasAlerts);
+      famBox.classList.toggle("hidden", !hasAlerts);
+
+      // --- upgrade layer ---
+      document.documentElement.classList.toggle("size-lg", state.size === "lg");
+      [["sizeStd", state.size !== "lg"], ["sizeLg", state.size === "lg"], ["langEn", state.lang === "en"], ["langHi", state.lang === "hi"], ["viewSeniorBtn", state.view === "senior"], ["viewFamilyBtn", state.view === "family"]].forEach(([id, on]) => {
+        $(id).classList.toggle("is-selected", on);
+        $(id).setAttribute("aria-pressed", String(on));
+      });
+      $("jumpNav").classList.toggle("hidden", state.view !== "senior");
+      $("fileNote").classList.toggle("hidden", location.protocol !== "file:");
+      ["", "2"].forEach((sfx) => {
+        $("progressSummary" + sfx).textContent = t.progressSummary(doneCount);
+        $("progressFill" + sfx).style.width = Math.round((doneCount / 3) * 100) + "%";
+        $("progressBar" + sfx).setAttribute("aria-valuenow", String(doneCount));
+        $("progressBar" + sfx).setAttribute("aria-label", t.progressSummary(doneCount));
+      });
+      $("checkInLabel").textContent = checkedIn ? t.checkInBtnDone : t.checkInBtn;
+      $("checkInBtn").classList.toggle("is-checked", checkedIn);
+      $("checkInBtn").setAttribute("aria-pressed", String(checkedIn));
+      const names = PEOPLE.filter((id) => state.notify[id]).map(nameOf).join(", ");
+      $("notifySummary").textContent = t.toLine(names || t.noneSelected);
+      document.querySelectorAll(".rem-btn").forEach((b) => {
+        const on = state.reminders[b.dataset.rem] === (b.dataset.val === "1");
+        b.classList.toggle("is-selected", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      $("speakLabel").textContent = listening ? t.listeningBtn : t.speakReqBtn;
+      $("speakBtn").classList.toggle("is-listening", listening);
+      $("actorSelect").setAttribute("aria-label", t.actingAs);
+      Array.from($("actorSelect").options).forEach((o) => { o.textContent = nameOf(o.value); });
+      document.querySelectorAll(".reset-btn").forEach((b) => {
+        b.textContent = resetArmed ? t.resetAgain : t.resetBtn;
+        b.classList.toggle("is-armed", resetArmed);
+      });
+      updateRestore();
+      $("confirmBox").classList.toggle("hidden", !pendingSend);
+      if (pendingSend) {
+        $("confirmText").textContent = pendingSend.text;
+        $("confirmTo").textContent = t.toLine(pendingSend.to.map(nameOf).join(", "));
+      }
+    }
+
+    $("requestInput").addEventListener("input", updateRestore);
+    loadState();
+    $("requestInput").value = copy[state.lang].groceryDefault;
+    render();
+  </script>
+</body>
+</html>
